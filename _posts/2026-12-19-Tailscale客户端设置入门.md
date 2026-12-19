@@ -24,6 +24,30 @@ Tailscale 基于 WireGuard 构建加密的设备互联网络（tailnet）。加�
 
 普通设备互联不等于全局代理。没有选择出口节点时，普通公网流量通常仍走原来的网络，但 DNS 设置和已接受的子网路由仍可能影响部分连接。
 
+### 1.1 是否需要额外的外部服务器？
+
+一般情况下，普通用户不必额外购买或租用云服务器。需要区分作为访问目标或网关的设备，以及两台设备通信时可能使用的中继服务器。
+
+| 使用方式 | 需要准备的设备 | 是否必须额外购买外部服务器 |
+| --- | --- | --- |
+| 设备互联 | 两台安装 Tailscale 的设备 | 否 |
+| 子网路由 | 访问端及远端已配置的子网路由器 | 否，可使用远端已有电脑 |
+| 出口节点 | 访问端及可正常访问互联网的出口设备 | 否，可使用家中已有电脑 |
+
+以上三种功能中，访问端与目标 Tailscale 设备之间的实际连接均可能采用以下通信路径：
+
+| 通信方式 | 实际数据是否经过额外中继 | 中继由谁提供 | 用户是否需要额外部署服务器 |
+| --- | --- | --- | --- |
+| P2P 直连 | 否 | 无 | 否 |
+| DERP 中继 | 是 | 默认由 Tailscale 官方提供 | 否 |
+| Peer Relay 对等中继 | 是 | 用户自己指定的另一台 tailnet 设备 | 需要配置第三台设备，但不一定购买云服务器 |
+
+官方托管模式仍依赖 Tailscale 的协调服务来管理设备身份、密钥信息及网络策略，初始连接也可能借助 DERP。直连时，业务数据不需要经过额外的中继服务器。
+
+如果直连失败，客户端会尝试可用的 Peer Relay，否则使用 DERP。因此，没有公网 IP 也不意味着必须购买服务器。三种路径均使用 WireGuard 加密。
+
+详细通信原理、服务器来源、部署要求和诊断命令，请参阅 [Tailscale 入门：P2P、DERP 和 Peer Relay 通信原理与连接测试]({% post_url 2026-12-19-Tailscale通信方式与DERP中继 %})。
+
 ## 2. 六项设置速查
 
 | 英文设置 | 中文含义 | 普通个人电脑建议 |
@@ -65,6 +89,8 @@ DNS 的作用是把设备名称或域名转换成 IP 地址。开启该选项后
 
     外出笔记本 → Tailscale 加密连接 → 家中子网路由器 → 家中打印机
 
+**外部服务器需求：** 家中已有电脑可以充当子网路由器，无须额外租用服务器。笔记本到该电脑的一段可直连，也可自动经官方 DERP 或已配置的 Peer Relay 中转；打印机本身不需要安装 Tailscale。
+
 开启 Use subnet routers 的是访问端，意思是接受已发布的子网路由，并不是把本机设置为子网路由器。提供路由的设备需要另外配置路由发布、转发能力，并在管理后台批准相应路由及设置访问权限。
 
 **建议：** 只连接已安装 Tailscale 的设备时可以关闭；需要访问远端 NAS、打印机、路由器等局域网设备时开启。尽量发布实际需要的网段或主机路由，避免与本地地址段重叠。
@@ -84,6 +110,8 @@ Windows 注销用户后，仍然希望 Tailscale 保持在线，就需要无人�
     外出笔记本 → Tailscale 加密连接 → 家中出口节点 → 公网网站
 
 例如，在外面使用公共 Wi-Fi 时，可以选择家中的电脑作为出口节点，让普通公网流量通过家中网络访问互联网。网站通常看到的是家中网络的公网出口 IP。
+
+**外部服务器需求：** 家中电脑本身即可作为出口节点，不必另购公网服务器。这里的 Tailscale 加密连接可能是直连，也可能经官方 DERP 或自有 Peer Relay。中继负责传输到家中电脑，而公网网站的访问出口仍然是家中电脑，两者职责不同。
 
 配置分为三个步骤：出口设备开启 Run as exit node；管理员在后台批准；访问端在 Use exit node 菜单中主动选择对应设备，并满足访问策略。
 
@@ -144,6 +172,8 @@ Test-NetConnection example.com -Port 443
 
 ## 参考资料
 
+- [Tailscale 官方文档：Connection types](https://tailscale.com/docs/reference/connection-types)
+- [Tailscale 官方文档：DERP servers](https://tailscale.com/docs/reference/derp-servers)
 - [Tailscale 官方文档：Manage client preferences](https://tailscale.com/docs/features/client/manage-preferences?tab=windows)
 - [Tailscale 官方文档：Run unattended](https://tailscale.com/docs/how-to/run-unattended)
 - [Tailscale 官方文档：Exit nodes](https://tailscale.com/docs/features/exit-nodes?tab=windows)
