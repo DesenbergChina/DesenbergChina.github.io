@@ -22,7 +22,10 @@ hidden: false
 | `Ctrl + W` | 关闭当前标签页、文档或窗口 | 浏览器、文件资源管理器、支持该快捷键的编辑器 |
 | `Ctrl + F4` | 关闭当前文档或标签页 | 支持多文档或多标签的应用 |
 | `Ctrl + Shift + W` | 关闭当前窗口 | Chrome、Edge、Firefox 等支持此快捷键的应用 |
-| `Alt + Space`，再选择关闭 | 打开窗口系统菜单并关闭窗口 | 支持标准系统菜单的桌面应用 |
+| `Alt + Space` → `C` | 打开系统菜单后执行关闭访问键 | 菜单中关闭项的访问键为 C 时 |
+| 双击标题栏左上角系统图标 | 正常关闭对应窗口 | 显示并支持系统图标的窗口 |
+| `Shift + 右键` 任务栏图标，再选择关闭 | 打开应用或窗口组的窗口菜单 | 标准任务栏 |
+| `Alt + -` → 选择关闭 | 打开 MDI 文档子窗口菜单，再关闭文档 | 传统多文档界面（MDI），非普通顶层窗口 |
 | `Esc` | 取消或退出当前菜单、弹窗等 | 支持取消操作的界面 |
 | `Alt + Tab` | 切换至目标窗口 | 找到需要关闭的窗口，再按 Alt + F4 |
 | `Ctrl + Alt + Tab`，再选中窗口按 `Delete` | 在任务切换器内关闭选中的窗口 | 部分 Windows 10/11 版本 |
@@ -87,6 +90,26 @@ Alt + F4 属于正常关闭请求，并不是强制终止进程。
 
 Alt + Space → C 的三个按键不需要同时按下。在支持相应访问键的应用中，它比伸手按 F4 更方便；但不能据此认为它一定比 Alt + F4 支持更多窗口，因为两者都可能被应用自定义处理。
 
+#### 微软官方依据：系统快捷键与菜单访问键
+
+微软的 [Windows 快捷键总表](https://support.microsoft.com/zh-cn/accessibility/windows/keyboard-shortcuts-in-windows) 明确列出 Alt + Space 用于打开活动窗口菜单。Win32 开发文档 [About Menus](https://learn.microsoft.com/en-us/windows/win32/menurc/about-menus#menu-access-keys) 则说明，打开菜单后可以按访问键执行对应菜单项，并以 `&Close\tAlt+F4` 为例区分 C（访问键）与 Alt + F4（快捷键）。这是原生菜单机制，并不是一个独立的三键系统快捷键；示例不代表所有本地化、自定义窗口都使用 C。
+
+标准窗口菜单常见访问键如下（以英文标准菜单及采用相同访问键的本地化菜单为例）：
+
+| Alt + Space 后按键 | 对应操作 |
+| --- | --- |
+| R | 还原（Restore） |
+| M | 移动（Move） |
+| S | 调整大小（Size） |
+| N | 最小化（Minimize） |
+| X | 最大化（Maximize） |
+| C | 关闭（Close） |
+| Esc | 取消菜单，不关闭窗口 |
+
+若不确定访问键，直接观察菜单标注，或用方向键选中关闭后按 Enter。菜单项也可能因窗口状态不可用。
+
+微软 [WM_SYSCOMMAND](https://learn.microsoft.com/en-us/windows/win32/menurc/wm-syscommand) 文档说明，窗口菜单与标题栏按钮均可触发系统命令；关闭对应 SC_CLOSE。应用可自行处理命令，因此 Alt + Space → C 并不是比 Alt + F4 更强的强制关闭指令。
+
 访问键受系统语言、应用实现等因素影响；例如 PowerToys Run 等工具可能占用 Alt + Space。无法打开标准窗口菜单时，改用 Alt + F4。
 
 ### 2.4 Esc：关闭弹窗，不一定关闭窗口
@@ -96,6 +119,10 @@ Esc 常用于取消操作、退出菜单或关闭部分对话框。它不是通�
 对于保存提示等对话框，Esc 可能取消本次关闭，让原来的窗口继续保持打开状态。
 
 **微信等应用中的特殊小窗口：** 据用户提供的知乎文章中的实际使用记录，部分微信内部小窗口在 Ctrl + W、Alt + F4、Alt + Space → C 无效时，Esc 反而可以关闭；图片查看窗口可能需要 Alt + F4，而小程序窗口不一定响应上述按键。这是特定版本的应用行为，不是 Windows 的统一规则，也不能保证新版微信行为相同。遇到类似弹窗时，可以先试 Esc，再尝试其他正常关闭方式。
+
+### 2.5 双击窗口左上角图标：微软明确说明的原生操作
+
+对于带标准系统图标的窗口，双击标题栏左上角的小图标（不是双击标题栏空白区域），即可请求关闭窗口。微软 [标题栏自定义文档](https://learn.microsoft.com/windows/apps/develop/title-bar) 明确说明系统图标的双击操作用于关闭窗口。单击通常打开系统菜单；双击标题栏空白处通常是最大化或还原，两者不要混淆。部分现代应用隐藏或自定义了系统图标，不能保证支持。
 
 ## 3. 关闭标签页和文档
 
@@ -114,16 +141,23 @@ Esc 常用于取消操作、退出菜单或关闭部分对话框。它不是通�
 | 软件 | 关闭标签页或文档 | 关闭当前窗口 | 误关闭后的处理 |
 | --- | --- | --- | --- |
 | Google Chrome | Ctrl + W / Ctrl + F4 | Ctrl + Shift + W / Alt + F4 | Ctrl + Shift + T |
-| Microsoft Edge | Ctrl + W | Ctrl + Shift + W / Alt + F4 | Ctrl + Shift + T |
+| Microsoft Edge | Ctrl + W / Ctrl + F4 | Ctrl + Shift + W / Alt + F4 | Ctrl + Shift + T |
 | Mozilla Firefox | Ctrl + W / Ctrl + F4（固定标签页等存在例外） | Ctrl + Shift + W / Alt + F4 | Ctrl + Shift + T |
-| Windows 11 文件资源管理器（支持标签页的版本） | Ctrl + W | Alt + F4 | 按当前版本支持的方式重新打开目录 |
+| Windows 11 文件资源管理器（支持标签页的版本） | Ctrl + W（最后一个标签页关闭时同时关闭窗口） | Alt + F4 | 按当前版本支持的方式重新打开目录 |
 | Windows 10 文件资源管理器 | 无原生标签页；Ctrl + W 关闭当前窗口 | Alt + F4 | Win + E 后重新定位目录 |
 | Microsoft Word 桌面版 | Ctrl + F4 | Alt + F4 | 从最近文档或恢复功能查找 |
 | VS Code（Windows） | Ctrl + F4（Close Editor） | Alt + F4 | Ctrl + Shift + T |
+| Windows Terminal | Ctrl + Shift + W（先关闭窗格，最后一个窗格关闭时关闭标签页） | Alt + F4 | 不保证恢复终端会话 |
 
 VS Code 可以通过 `Ctrl + K`、`Ctrl + S` 打开快捷键设置（两个组合键依次按下），搜索 Close Editor 或 Close Window，核对当前绑定。自定义键位和扩展可能覆盖默认设置。关闭编辑器不等于删除磁盘中的文件。
 
 对于浏览器，如果只想关闭一个网页，优先使用 Ctrl + W；想关闭当前窗口中的所有网页，则使用 Ctrl + Shift + W。浏览器的重新打开标签页功能不保证恢复网页中的所有未提交表单、临时状态或隐私浏览记录。
+
+### 3.3 Windows Terminal 与传统多文档窗口的特殊快捷键
+
+微软 [Windows Terminal 窗格说明](https://learn.microsoft.com/zh-cn/windows/terminal/panes) 明确指出 Ctrl + Shift + W 默认关闭当前窗格；关闭最后一个窗格时会关闭标签页，关闭最后一个标签页时会关闭窗口。Alt + F4 才是默认关闭整个终端窗口的操作。关闭正在运行任务的终端可能导致任务终止，先检查是否有重要命令在运行。
+
+微软 Win32 [About Keyboard Accelerators](https://learn.microsoft.com/en-us/windows/win32/menurc/about-keyboard-accelerators) 还列出 Alt + 连字符（-）：打开传统多文档界面（MDI）的文档子窗口系统菜单。若菜单提供关闭，可用方向键或相应访问键执行。这不同于 Alt + Space 打开主窗口菜单，在现代标签页软件中不保证适用。
 
 ## 4. 快速关闭多个窗口
 
@@ -136,7 +170,18 @@ VS Code 可以通过 `Ctrl + K`、`Ctrl + S` 打开快捷键设置（两个组�
 3. 按 Alt + F4 正常关闭。
 4. 对其他目标重复操作。
 
-不建议不看屏幕就连续按 Alt + F4，否则可能关闭原本需要保留的窗口，或打开关机对话框。
+还可使用微软官方列出的以下快捷键定位窗口，再使用 Alt + F4 正常关闭：
+
+| 定位方式 | 作用 |
+| --- | --- |
+| Alt + Shift + Tab | 反向切换窗口 |
+| Alt + Esc | 按窗口打开顺序切换 |
+| Win + T | 在任务栏应用之间移动焦点，选中后可按 Enter 激活 |
+| Win + 数字（1–9） | 按任务栏位置打开或切换至应用；未运行时会启动应用 |
+| Win + Ctrl + 数字（1–9） | 切换到对应任务栏应用最近活动的窗口 |
+| Ctrl + 点击任务栏分组图标 | 在该组窗口中循环切换 |
+
+这些操作本身不关闭窗口。激活窗口后确认对象，再按 Alt + F4。不建议不看屏幕就连续按 Alt + F4，否则可能关闭原本需要保留的窗口，或打开关机对话框。
 
 ### 4.2 在 Alt + Tab 切换界面直接关闭窗口
 
@@ -152,7 +197,7 @@ VS Code 可以通过 `Ctrl + K`、`Ctrl + S` 打开快捷键设置（两个组�
 
 ### 4.3 Win + Tab：在任务视图中关闭窗口
 
-按 `Win + Tab` 打开任务视图。将鼠标移动到目标窗口的缩略图上，单击其关闭按钮即可。关闭其他窗口时重复此操作。
+按 `Win + Tab` 打开任务视图。将鼠标移动到目标窗口的缩略图上，单击其关闭按钮即可。微软官方[Windows 多任务指南](https://support.microsoft.com/en-us/windows/experience/how-to-multitask-in-windows) 也明确记录了这一操作。关闭其他窗口时重复此操作。
 
 在支持中键关闭的任务视图版本中，也可以直接中键点击窗口预览，无需精准点击右上角的关闭按钮。
 
@@ -161,6 +206,10 @@ VS Code 可以通过 `Ctrl + K`、`Ctrl + S` 打开快捷键设置（两个组�
 ### 4.4 从任务栏关闭同一软件的多个窗口
 
 如果一个软件打开了多个窗口，可以右键单击其任务栏图标；当菜单提供“关闭所有窗口”时，选择该选项即可尝试正常关闭这一组窗口。也可以在任务栏缩略图上逐个点击关闭按钮。
+
+#### 官方任务栏窗口菜单：Shift + 鼠标右键
+
+微软 Windows 快捷键总表还列出 Shift + 右键单击任务栏应用图标，用于打开应用窗口菜单；对分组任务栏按钮执行相同操作，可打开窗口组菜单。按住 Shift 并右键单击运行中的应用图标，再选择菜单中的关闭或关闭所有窗口（仅当该项出现时）。也可以使用菜单的访问键；以实际菜单为准。这与常规右键弹出的跳转列表有所不同。
 
 Windows 没有一个适用于任意应用、同时保证正常保存所有数据的通用“关闭全部应用”快捷键。
 
@@ -179,6 +228,17 @@ Windows 没有一个适用于任意应用、同时保证正常保存所有数据
 | `Win + L` | 锁定电脑，不关闭正在运行的软件 |
 
 例如，只想迅速清空屏幕以查看桌面，使用 Win + D 即可，不需要关闭任何文档。关闭虚拟桌面时，仍打开的窗口通常会被移至其他桌面。
+
+### 5.1 系统辅助工具的专用关闭键
+
+- Win + Esc：关闭 Windows 放大镜（Magnifier）；若存在锁定的放大镜屏幕，当前版本可能先解除锁定。
+- Win + Ctrl + Enter：启动或停止讲述人（Narrator），在讲述人已运行时可用于退出。
+
+这两个是微软明确记录的特定系统工具操作，不是普通窗口的通用关闭键。
+
+### 5.2 远程桌面中的系统菜单
+
+在 Windows 远程桌面（RDP）中，快捷键可能被本地系统接收。微软 [Remote Desktop Services Shortcut Keys](https://learn.microsoft.com/en-us/windows/win32/termserv/terminal-services-shortcut-keys) 列出 Alt + Delete 对应远程窗口的系统菜单；可打开菜单后选择关闭。是否需要该替代键取决于远程桌面客户端的键盘重定向设置；嵌套远程会话不保证支持。该操作针对远端应用窗口，不等于注销远程用户或关闭远程电脑。
 
 ## 6. 程序无响应时如何强制关闭
 
@@ -260,6 +320,17 @@ taskkill /F /PID 12345
 以下资料以官方快捷键说明为主，社区资料用于补充任务切换器和任务栏操作。资料核对日期：2026 年 12 月 25 日；本文未逐一实机验证所有 Windows 版本与应用组合。
 
 - [Microsoft Support：Windows 中的键盘快捷方式](https://support.microsoft.com/zh-cn/accessibility/windows/keyboard-shortcuts-in-windows)
+- [Microsoft Learn：About Menus（系统菜单与访问键）](https://learn.microsoft.com/en-us/windows/win32/menurc/about-menus)
+- [Microsoft Learn：About Keyboard Accelerators（系统内置快捷键）](https://learn.microsoft.com/en-us/windows/win32/menurc/about-keyboard-accelerators)
+- [Microsoft Learn：WM_SYSCOMMAND（窗口系统命令）](https://learn.microsoft.com/en-us/windows/win32/menurc/wm-syscommand)
+- [Microsoft Learn：GetSystemMenu（系统菜单允许自定义）](https://learn.microsoft.com/en-us/windows/win32/api/winuser/nf-winuser-getsystemmenu)
+- [Microsoft Learn：Title bar customization（双击系统图标关闭窗口）](https://learn.microsoft.com/windows/apps/develop/title-bar)
+- [Microsoft Support：How to Multitask in Windows](https://support.microsoft.com/en-us/windows/experience/how-to-multitask-in-windows)
+- [Microsoft Learn：Windows 终端窗格](https://learn.microsoft.com/zh-cn/windows/terminal/panes)
+- [Microsoft Learn：Windows Terminal Actions](https://learn.microsoft.com/en-us/windows/terminal/customize-settings/actions)
+- [Microsoft Learn：Remote Desktop Services Shortcut Keys](https://learn.microsoft.com/en-us/windows/win32/termserv/terminal-services-shortcut-keys)
+- [Microsoft Support：Keyboard shortcuts for Magnifier](https://support.microsoft.com/en-us/accessibility/windows/magnifier/keyboard-shortcuts-for-magnifier)
+- [Microsoft Support：Make Windows easier to see](https://support.microsoft.com/en-au/accessibility/windows/make-windows-easier-to-see)
 - [Microsoft Support：Windows 键盘提示和技巧](https://support.microsoft.com/zh-cn/windows/hardware/input-devices/windows-keyboard-tips-and-tricks)
 - [Google Chrome Help：Chrome 键盘快捷键](https://support.google.com/chrome/answer/157179?hl=en)
 - [Microsoft Support：Microsoft Edge 中的键盘快捷方式](https://support.microsoft.com/zh-cn/edge/keyboard-shortcuts-in-microsoft-edge)
