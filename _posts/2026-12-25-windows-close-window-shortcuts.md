@@ -1,6 +1,6 @@
 ---
 layout: single
-title: "Windows 关闭窗口快捷键汇总：从 Alt + F4 到批量关闭与强制结束任务"
+title: "Windows 关闭窗口快捷键汇总：鼠标中键、Alt + F4 与强制结束任务"
 slug: "windows-close-window-shortcuts"
 excerpt: "整理 Windows 10/11 中关闭窗口、标签页、文档、虚拟桌面以及结束无响应程序的常用操作，区分正常关闭、退出程序和最小化，并补充 Chrome、Edge、Firefox、文件资源管理器和 VS Code 的快捷键。"
 categories: 技术 Windows
@@ -16,6 +16,8 @@ hidden: false
 
 | 快捷键 | 作用 | 适用场景 |
 | --- | --- | --- |
+| 鼠标中键点击任务栏窗口缩略图 | 关闭对应窗口，无需先切换到该窗口 | Windows 10/11 标准任务栏预览 |
+| 鼠标中键点击浏览器标签 | 关闭对应标签页 | Chrome、Edge、Firefox 等 |
 | `Alt + F4` | 请求关闭当前活动窗口 | 大多数桌面应用 |
 | `Ctrl + W` | 关闭当前标签页、文档或窗口 | 浏览器、文件资源管理器、支持该快捷键的编辑器 |
 | `Ctrl + F4` | 关闭当前文档或标签页 | 支持多文档或多标签的应用 |
@@ -33,7 +35,32 @@ hidden: false
 
 ## 2. 正常关闭窗口
 
-### 2.1 Alt + F4：优先记住的关闭快捷键
+### 2.1 鼠标中键：不必瞄准关闭按钮
+
+如果已经在使用鼠标，中键（通常是向下按一下滚轮，而非滚动）是非常值得掌握的原生窗口管理操作。无需安装额外软件，也不必先激活目标窗口。
+
+**关闭任务栏中的窗口：**
+
+1. 将鼠标悬停在任务栏上正在运行的应用图标上，等待窗口缩略图出现。
+2. 将鼠标移动到需要关闭的窗口缩略图上。
+3. 按下鼠标中键，即可请求关闭对应窗口。
+
+对于打开多个资源管理器窗口、浏览器窗口或文档窗口的应用，这个方法尤其方便：可以直接选择其中一个窗口关闭，而不必先切换进去。若出现保存确认，请正常处理；它不是强制结束进程。
+
+**注意点击位置：**
+
+| 中键点击位置 | 通常的效果 |
+| --- | --- |
+| 任务栏弹出的窗口缩略图 | 关闭该窗口 |
+| 任务栏应用图标本身 | 尝试打开一个新的应用实例或窗口 |
+| 浏览器标签栏中的某个标签 | 关闭该标签，包括非活动标签 |
+| 浏览器网页中的超链接 | 在新标签页打开链接 |
+
+在 Windows 10 和 Windows 11 的常见原生任务栏中均有资料记录这一操作，但自定义任务栏、应用实现和系统版本可能影响其行为。若没有显示预览或中键无效，可改用缩略图右上角的关闭按钮。不要把中键全局重映射为关闭窗口，否则可能影响浏览器打开链接等常用操作。
+
+微软出版社的 Windows 10 指南还介绍了任务视图（Win + Tab）中直接中键点击窗口预览来关闭窗口的方式；其他版本可先尝试，若不支持则使用预览上的关闭按钮。
+
+### 2.2 Alt + F4：优先记住的关闭快捷键
 
 先让目标窗口处于活动状态，然后同时按下 `Alt + F4`。它通常相当于单击窗口右上角的关闭按钮。
 
@@ -48,7 +75,7 @@ hidden: false
 
 Alt + F4 属于正常关闭请求，并不是强制终止进程。
 
-### 2.2 Alt + Space：从窗口菜单关闭
+### 2.3 Alt + Space：从窗口菜单关闭
 
 适合希望先确认操作对象，或者不方便使用 F4 的情况。
 
@@ -58,13 +85,17 @@ Alt + F4 属于正常关闭请求，并不是强制终止进程。
 
 如果菜单中的“关闭”标注了访问键 C，也可以在打开菜单后按 `C`，形成 `Alt + Space` → `C` 的两步操作。
 
+Alt + Space → C 的三个按键不需要同时按下。在支持相应访问键的应用中，它比伸手按 F4 更方便；但不能据此认为它一定比 Alt + F4 支持更多窗口，因为两者都可能被应用自定义处理。
+
 访问键受系统语言、应用实现等因素影响；例如 PowerToys Run 等工具可能占用 Alt + Space。无法打开标准窗口菜单时，改用 Alt + F4。
 
-### 2.3 Esc：关闭弹窗，不一定关闭窗口
+### 2.4 Esc：关闭弹窗，不一定关闭窗口
 
 Esc 常用于取消操作、退出菜单或关闭部分对话框。它不是通用的应用退出键。有的应用使用 Esc 退出全屏或取消当前编辑状态，有的则不处理该按键。
 
 对于保存提示等对话框，Esc 可能取消本次关闭，让原来的窗口继续保持打开状态。
+
+**微信等应用中的特殊小窗口：** 据用户提供的知乎文章中的实际使用记录，部分微信内部小窗口在 Ctrl + W、Alt + F4、Alt + Space → C 无效时，Esc 反而可以关闭；图片查看窗口可能需要 Alt + F4，而小程序窗口不一定响应上述按键。这是特定版本的应用行为，不是 Windows 的统一规则，也不能保证新版微信行为相同。遇到类似弹窗时，可以先试 Esc，再尝试其他正常关闭方式。
 
 ## 3. 关闭标签页和文档
 
@@ -122,6 +153,8 @@ VS Code 可以通过 `Ctrl + K`、`Ctrl + S` 打开快捷键设置（两个组�
 ### 4.3 Win + Tab：在任务视图中关闭窗口
 
 按 `Win + Tab` 打开任务视图。将鼠标移动到目标窗口的缩略图上，单击其关闭按钮即可。关闭其他窗口时重复此操作。
+
+在支持中键关闭的任务视图版本中，也可以直接中键点击窗口预览，无需精准点击右上角的关闭按钮。
 
 这是快捷键与鼠标结合的方法，而不是直接关闭窗口的组合键。它适合窗口数量较多、需要先看清各窗口内容的情况。
 
@@ -212,11 +245,13 @@ taskkill /F /PID 12345
 
 日常使用时，推荐按以下顺序选择：
 
-1. 只关闭当前网页或文档：Ctrl + W 或应用支持的 Ctrl + F4。
-2. 关闭整个活动窗口：Alt + F4。
-3. 快速处理多个窗口：Alt + Tab 切换后关闭，或使用任务视图。
-4. 只是暂时隐藏窗口：Win + D 或 Win + M。
-5. 应用无响应：任务管理器或 Windows 11 的任务栏结束任务功能。
+1. 使用鼠标时：中键点击任务栏窗口缩略图或浏览器标签页。
+2. 关闭临时弹窗：先尝试 Esc。
+3. 关闭当前网页或文档：Ctrl + W 或应用支持的 Ctrl + F4。
+4. 关闭整个活动窗口：Alt + F4，或 Alt + Space → C。
+5. 快速处理多个窗口：任务栏缩略图、Alt + Tab 或任务视图。
+6. 只是暂时隐藏窗口：Win + D 或 Win + M。
+7. 应用无响应：任务管理器或 Windows 11 的任务栏结束任务功能。
 
 记住最常用的几个组合键，比背下所有快捷键更实用。
 
@@ -236,4 +271,9 @@ taskkill /F /PID 12345
 - [Super User：Close window while in Alt+Tab](https://superuser.com/questions/602334/close-window-while-in-alt-tab)
 - [Pureinfotech：How to enable Taskbar End Task option on Windows 11](https://pureinfotech.com/enable-taskbar-end-task-close-apps-windows-11/)
 
-另：本文选题源于[知乎相关文章](https://zhuanlan.zhihu.com/p/353564447)，由于核对时该页面无法读取，未将其作为具体快捷键的事实依据。
+- [Microsoft Press Store：Using Windows 10（任务视图及中键关闭窗口预览）](https://www.microsoftpressstore.com/articles/article.aspx?p=2952384&seqNum=5)
+- [HTMD Blog：Windows 11 Mouse Middle Button Magic With App Icons In Taskbar](https://www.anoopcnair.com/windows-11-mouse-middle-button-magic-taskbar/)
+- [Microsoft Q&A：任务栏图标及缩略图的中键行为讨论](https://learn.microsoft.com/en-gb/answers/questions/4154650/how-do-i-make-middle-click-on-an-application-displ)
+- [Mozilla Support：Firefox 鼠标快捷操作](https://support.mozilla.org/en-US/kb/mouse-shortcuts-perform-common-tasks)
+- [知乎：关闭窗口快捷键相关文章](https://zhuanlan.zhihu.com/p/353564447)（依据用户提供的原文补充 Esc、微信窗口和 Alt + Space → C 的使用经验。）
+- [知乎：Windows10用鼠标中键关闭窗口](https://zhuanlan.zhihu.com/p/540062786)（原文链接由用户提供，页面未能直接读取；中键的具体操作已通过上述其他资料交叉核对。）
