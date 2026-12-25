@@ -4,7 +4,7 @@ title: "Windows 关闭窗口快捷键汇总：鼠标中键、Alt + F4 与强制�
 slug: "windows-close-window-shortcuts"
 excerpt: "整理 Windows 10/11 中关闭窗口、标签页、文档、虚拟桌面以及结束无响应程序的常用操作，区分正常关闭、退出程序和最小化，并补充 Chrome、Edge、Firefox、文件资源管理器和 VS Code 的快捷键。"
 categories: 技术 Windows
-tags: [Windows, Windows 11, 快捷键, 窗口管理, 任务管理器, 效率工具]
+tags: [Windows 11, 快捷键, 窗口管理, 任务管理器, 效率工具]
 hidden: false
 ---
 
@@ -313,7 +313,14 @@ taskkill /F /PID 12345
 6. 只是暂时隐藏窗口：Win + D 或 Win + M。
 7. 应用无响应：任务管理器或 Windows 11 的任务栏结束任务功能。
 
-记住最常用的几个组合键，比背下所有快捷键更实用。
+记住最常用的几个组合键，比背下所有快捷键更实用。**我个人推荐使用熟练使用三个快捷键，可以应对几乎所有窗口：**
+
+
+## 优先使用
+
+1. 鼠标中间，对应缩略图
+2. Ctrl + W，对应应用里面的各个分页窗口
+3. Alt + Space → C，对应整个应用窗口
 
 ## 参考资料
 
