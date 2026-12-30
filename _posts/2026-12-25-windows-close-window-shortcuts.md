@@ -6,6 +6,7 @@ excerpt: "整理 Windows 10/11 中关闭窗口、标签页、文档、虚拟桌�
 categories: 技术 Windows
 tags: [Windows 11, 快捷键, 窗口管理, 任务管理器, 效率工具]
 hidden: false
+toc: true
 ---
 
 在 Windows 中，关闭一个浏览器标签页、关闭整个窗口、退出软件和强制结束进程是不同的操作。选对快捷键，既能减少鼠标操作，又能避免误关闭其他文档或丢失未保存的数据。
